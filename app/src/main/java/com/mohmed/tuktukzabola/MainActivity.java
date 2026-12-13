@@ -333,7 +333,16 @@ public class MainActivity extends Activity {
     }
 
     private WebResourceResponse serve(Uri u) {
-        if (u == null) return notFound();
+        if (u == null) return null;
+        // The page itself arrives as a data: URL (that is how loadDataWithBaseURL
+        // hands it to the WebView), and blob:/about: belong to the engine. Those
+        // must be left to the WebView: answering them with a 404 blanks the page.
+        String scheme = u.getScheme();
+        if (scheme == null) return null;
+        scheme = scheme.toLowerCase();
+        if (!scheme.equals("http") && !scheme.equals("https")) return null;
+        // Every http(s) request must be one of our own bundled files. Anything
+        // else is refused, so the game can never depend on the network.
         if (!HOST.equals(u.getHost())) return notFound();
 
         String path = u.getPath();
