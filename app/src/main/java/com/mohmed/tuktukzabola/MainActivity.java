@@ -67,6 +67,7 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#1a1410"));
 
+        WebView.setWebContentsDebuggingEnabled(true);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -153,7 +154,15 @@ public class MainActivity extends Activity {
     }
 
     private void dumpState(final String why) {
-        if (web == null) return;
+        if (web == null || !web.isAttachedToWindow()) return;
+        try {
+            dumpState0(why);
+        } catch (Throwable t) {
+            Log.w(TAG, "dumpState failed: " + t);
+        }
+    }
+
+    private void dumpState0(final String why) {
         web.evaluateJavascript(
                 "(function(){try{var o=document.getElementById('bootOverlay'),b=document.getElementById('errBox'),c=document.getElementById('c');"
                         + "return JSON.stringify({w:'" + why + "',url:location.href,"
