@@ -7,6 +7,10 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.ConsoleMessage;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -81,18 +85,62 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                Log.i(TAG, "page finished: " + url + " h=" + view.getContentHeight());
+                dumpState("onPageFinished");
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                Log.w(TAG, "load error " + error.getErrorCode() + " " + error.getDescription()
+                        + " for " + (request == null ? "?" : request.getUrl()));
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request,
+                                            WebResourceResponse errorResponse) {
+                Log.w(TAG, "http " + errorResponse.getStatusCode() + " for "
+                        + (request == null ? "?" : request.getUrl()));
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request == null ? null : request.getUrl();
                 return u == null || !HOST.equals(u.getHost());
             }
         });
 
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage m) {
+                Log.i(TAG, "console[" + m.messageLevel() + "] " + m.message()
+                        + " @" + m.sourceId() + ":" + m.lineNumber());
+                return true;
+            }
+        });
+
         setContentView(web);
         immersive();
+        Log.i(TAG, "webview pkg: " + (android.os.Build.VERSION.SDK_INT >= 26 && WebView.getCurrentWebViewPackage() != null
+                ? WebView.getCurrentWebViewPackage().versionName : "?")
+                + " sdk=" + android.os.Build.VERSION.SDK_INT);
 
         final String html = currentHtml();
         Log.i(TAG, "open with cached page: " + (html.length()) + " chars");
         web.loadDataWithBaseURL("https://" + HOST + "/", html, "text/html", "utf-8", null);
+
+        web.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                dumpState("t+6s");
+            }
+        }, 6000);
+        web.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                dumpState("t+12s");
+            }
+        }, 12000);
 
         Thread t = new Thread(new Runnable() {
             @Override
@@ -102,6 +150,25 @@ public class MainActivity extends Activity {
         }, "page-refresh");
         t.setDaemon(true);
         t.start();
+    }
+
+    private void dumpState(final String why) {
+        if (web == null) return;
+        web.evaluateJavascript(
+                "(function(){try{var o=document.getElementById('bootOverlay'),b=document.getElementById('errBox'),c=document.getElementById('c');"
+                        + "return JSON.stringify({w:'" + why + "',url:location.href,"
+                        + "kids:document.body?document.body.children.length:-1,"
+                        + "boot:o?o.style.display:'none',bootBg:o?getComputedStyle(o).backgroundColor:'',"
+                        + "err:b?b.textContent.slice(0,200):'',babylon:typeof BABYLON,ready:!!window.READY,"
+                        + "canvas:c?(c.width+'x'+c.height):'none',gl:(function(){try{var x=document.createElement('canvas');"
+                        + "return !!(x.getContext('webgl2')||x.getContext('webgl'));}catch(e){return 'ex';}})()"
+                        + "});}catch(e){return 'DUMPERR '+e.message;}})()",
+                new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        Log.i(TAG, "state " + why + ": " + value);
+                    }
+                });
     }
 
     /* ---------- the game page: last fetched copy, else the bundled one ---------- */
