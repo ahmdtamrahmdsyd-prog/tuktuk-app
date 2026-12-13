@@ -1,0 +1,17 @@
+===== probe-online-60s
+-- date: Sun Dec 13 23:17:32 UTC 2026
+-- pid: NONE
+-- resumed activity:
+      topResumedActivity=ActivityRecord{682dcb7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+-- crash buffer:
+-- app errors:
+12-13 23:16:28.869  3278  3278 E ed.tuktukzabola: Not starting debugger since process cannot load the jdwp agent.
+-- tuktuk log:
+--------- beginning of main
+12-13 23:16:31.490  3278  3278 I TUKTUK  : webview pkg: 113.0.5672.136 sdk=34
+12-13 23:16:31.507  3278  3278 I TUKTUK  : open with cached page: 154936 chars
+12-13 23:16:31.821  3278  3550 I TUKTUK  : refresh: up to date (154936 chars)
+12-13 23:16:31.896  3278  3278 I TUKTUK  : webview pkg: 113.0.5672.136 sdk=34
+12-13 23:16:31.897  3278  3278 I TUKTUK  : open with cached page: 154936 chars
+12-13 23:16:31.974  3278  3595 I TUKTUK  : refresh: up to date (154936 chars)
+12-13 23:16:33.678  3278  3278 I TUKTUK  : console[LOG] BJS - [23:16:33]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
