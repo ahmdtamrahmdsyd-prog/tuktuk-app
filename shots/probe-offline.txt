@@ -1,0 +1,113 @@
+===== probe-offline
+-- date: Sun Dec 13 23:12:07 UTC 2026
+-- pid: 6320
+-- resumed activity:
+  * Task{76f85ec #9 type=standard A=10192:com.mohmed.tuktukzabola U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{af3209f u0 com.mohmed.tuktukzabola/.MainActivity t9}
+    * Hist  #0: ActivityRecord{af3209f u0 com.mohmed.tuktukzabola/.MainActivity t9}
+      packageName=com.mohmed.tuktukzabola processName=com.mohmed.tuktukzabola
+      app=ProcessRecord{e81fc4a 6320:com.mohmed.tuktukzabola/u0a192}
+-- crash buffer:
+-- errors:
+12-13 23:08:52.045  3123  3123 E oid.documentsui: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:53.553   833  3212 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-13 23:08:53.553   833  3212 E BackupHelper: 	at libcore.io.Linux.open(Native Method)
+12-13 23:08:53.553   833  3212 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-13 23:08:53.553   833  3212 E BackupHelper: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-13 23:08:53.553   833  3212 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-13 23:08:53.553   833  3212 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-13 23:08:53.680  3151  3151 E gle.android.tts: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:54.412  3225  3225 E ackageinstaller: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:54.419  3273  3273 E ed.tuktukzabola: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:55.194  3416  3416 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:55.806  3273  3469 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.mohmed.tuktukzabola/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-13 23:08:55.806  3273  3469 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-13 23:08:55.806  3273  3471 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.mohmed.tuktukzabola/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-13 23:08:55.806  3273  3471 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-13 23:08:56.312  3506  3506 E android.traceur: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:56.319  3534  3534 E iew:webview_apk: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:57.301  3621  3621 E timeinitializer: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:57.812  3683  3683 E android.camera2: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:58.329  3723  3723 E droid.dynsystem: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:59.724  3757  3757 E ystem:dynsystem: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:08:59.737  3759  3759 E .intentresolver: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:00.077  3843  3843 E com.android.nfc: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:01.202  3881  3881 E m.android.shell: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:01.383  3912  3912 E android.rkpdapp: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:01.488  3928  3928 E d.configupdater: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:02.771  4092  4092 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:03.349  4176  4176 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:06.517  4356  4356 E droid.emergency: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:06.560  4370  4370 E nect.controller: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:06.560  4369  4369 E .android.gms.ui: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:06.561  4363  4363 E .apps.messaging: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:06.604  4389  4389 E marvin.talkback: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:11.883   519  2327 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-13 23:09:11.883   519  2327 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-13 23:09:11.883   519  2327 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-13 23:09:11.883   519  2327 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-13 23:09:11.883   519  2327 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-13 23:09:12.105   519  1647 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-13 23:09:12.105   519  1647 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-13 23:09:12.105   519  1647 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-13 23:09:12.105   519  1647 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-13 23:09:12.105   519  1647 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-13 23:09:12.547   519  1647 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-13 23:09:12.547   519  1647 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-13 23:09:12.547   519  1647 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-13 23:09:12.547   519  1647 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-13 23:09:12.547   519  1647 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-13 23:09:14.420   519  2222 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-13 23:09:14.420   519  2222 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-13 23:09:14.420   519  2222 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-13 23:09:14.420   519  2222 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-13 23:09:14.420   519  2222 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-13 23:09:22.202  4796  4796 E s.messaging:rcs: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:22.945  4796  4796 E BugleRcsEngine: [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@571e949
+12-13 23:09:22.945  4796  4796 E BugleRcsEngine: 	at com.google.android.ims.receiver.sip.DebugOptionsReceiver.b(PG:1)
+12-13 23:09:22.946  4796  4796 E ActivityThread: Service com.google.android.ims.service.JibeService has leaked IntentReceiver com.google.android.ims.receiver.sip.DebugOptionsReceiver@571e949 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-13 23:09:22.946  4796  4796 E ActivityThread: android.app.IntentReceiverLeaked: Service com.google.android.ims.service.JibeService has leaked IntentReceiver com.google.android.ims.receiver.sip.DebugOptionsReceiver@571e949 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-13 23:09:22.946  4796  4796 E ActivityThread: 	at com.google.android.ims.receiver.sip.DebugOptionsReceiver.a(PG:2)
+12-13 23:09:28.996  4796  4796 E BugleRcsEngine: [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@571e949
+12-13 23:09:28.996  4796  4796 E BugleRcsEngine: 	at com.google.android.ims.receiver.sip.DebugOptionsReceiver.b(PG:1)
+12-13 23:09:29.418  4796  4796 E BugleRcsEngine: [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@571e949
+12-13 23:09:29.418  4796  4796 E BugleRcsEngine: 	at com.google.android.ims.receiver.sip.DebugOptionsReceiver.b(PG:1)
+12-13 23:09:29.616  4796  4796 E BugleRcsEngine: [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@571e949
+12-13 23:09:29.616  4796  4796 E BugleRcsEngine: 	at com.google.android.ims.receiver.sip.DebugOptionsReceiver.b(PG:1)
+12-13 23:09:29.660  4796  4796 E BugleRcsEngine: [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@571e949
+12-13 23:09:29.660  4796  4796 E BugleRcsEngine: 	at com.google.android.ims.receiver.sip.DebugOptionsReceiver.b(PG:1)
+12-13 23:09:30.359  5028  5028 E equicksearchbox: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:31.494  5069  5069 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:33.107  5179  5179 E android.traceur: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:33.179  5218  5218 E nect.controller: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:33.243  5239  5239 E oadcastreceiver: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:33.275  5230  5230 E droid.emergency: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:48.692  5573  5573 E .gms.persistent: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:49.484  5676  5676 E gle.android.gms: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:50.514  5761  5761 E .android.gms.ui: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:09:59.961  5912  5912 E android.webview: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:10:33.604   519   756 E WifiChipAidlImpl: stopLoggingToDebugRingBuffer failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-13 23:10:36.171  6320  6320 E ed.tuktukzabola: Not starting debugger since process cannot load the jdwp agent.
+12-13 23:10:36.519  6347  6347 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+-- tuktuk log:
+--------- beginning of main
+12-13 23:08:56.492  3273  3273 I TUKTUK  : webview pkg: 113.0.5672.136 sdk=34
+12-13 23:08:56.494  3273  3273 I TUKTUK  : open with cached page: 154936 chars
+12-13 23:08:56.861  3273  3581 I TUKTUK  : refresh: up to date (154936 chars)
+12-13 23:09:01.092  3273  3273 I TUKTUK  : console[LOG] BJS - [23:09:01]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
+12-13 23:10:26.595  3273  3273 I TUKTUK  : state t+6s: "{\"w\":\"t+6s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"280x572\",\"gl\":true}"
+12-13 23:10:26.622  3273  3273 I TUKTUK  : state t+12s: "{\"w\":\"t+12s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"280x572\",\"gl\":true}"
+12-13 23:10:30.661  3273  3273 I TUKTUK  : page finished: https://tuktuk.local/ h=803
+12-13 23:10:31.001  3273  3273 I TUKTUK  : state onPageFinished: "{\"w\":\"onPageFinished\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"none\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":true,\"canvas\":\"280x572\",\"gl\":true}"
+12-13 23:10:31.071  3273  3444 W TUKTUK  : missing asset: favicon.ico
+12-13 23:10:31.072  3273  3273 W TUKTUK  : http 404 for https://tuktuk.local/favicon.ico
+12-13 23:10:36.615  6320  6320 I TUKTUK  : webview pkg: 113.0.5672.136 sdk=34
+12-13 23:10:36.617  6320  6320 I TUKTUK  : open with cached page: 154936 chars
+12-13 23:10:36.638  6320  6387 I TUKTUK  : refresh: failed (UnknownHostException) - keeping current copy
+12-13 23:10:38.038  6320  6320 I TUKTUK  : console[LOG] BJS - [23:10:38]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
+12-13 23:11:32.550  6320  6320 I TUKTUK  : state t+6s: "{\"w\":\"t+6s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"280x572\",\"gl\":true}"
+12-13 23:11:32.571  6320  6320 I TUKTUK  : state t+12s: "{\"w\":\"t+12s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"280x572\",\"gl\":true}"
+12-13 23:11:33.897  6320  6320 I TUKTUK  : page finished: https://tuktuk.local/ h=803
+12-13 23:11:34.076  6320  6320 I TUKTUK  : state onPageFinished: "{\"w\":\"onPageFinished\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"none\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":true,\"canvas\":\"280x572\",\"gl\":true}"
+12-13 23:11:34.187  6320  6362 W TUKTUK  : missing asset: favicon.ico
+12-13 23:11:34.188  6320  6320 W TUKTUK  : http 404 for https://tuktuk.local/favicon.ico
