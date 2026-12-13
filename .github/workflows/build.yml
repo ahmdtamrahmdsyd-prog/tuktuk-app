@@ -22,7 +22,8 @@ jobs:
       - name: Unpack project
         run: |
           for z in *project.zip; do echo "unpacking $z"; unzip -qo "$z" -d .; done
-          git checkout -- app .ci 2>/dev/null || true
+          git checkout -- app 2>/dev/null || true
+          git checkout -- .ci 2>/dev/null || true
           test -f .ci/build.sh
 
       - name: Enable KVM
