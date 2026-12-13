@@ -9,33 +9,38 @@ ls -l "$APK"
 
 adb wait-for-device
 adb shell input keyevent 82 || true
+adb shell settings put secure immersive_mode_confirmations confirmed || true
+adb shell wm dismiss-keyguard || true
 adb install -r "$APK"
 
-probe () {  # $1 = label
+probe () {
   {
     echo "===== $1"
     echo "-- date: $(date -u)"
     echo "-- pid: $(adb shell pidof $PKG || echo NONE)"
     echo "-- resumed activity:"
-    adb shell dumpsys activity activities | grep -iE "mResumedActivity|tuktuk" | head -5 || true
+    adb shell dumpsys activity activities | grep -iE "mResumedActivity|topResumedActivity|tuktuk" | head -5 || true
     echo "-- crash buffer:"
-    adb logcat -b crash -d | tail -80 || true
-    echo "-- errors:"
-    adb logcat -d '*:E' | grep -iE "tuktuk|chromium|AndroidRuntime|WebView|libc|DEBUG" | tail -80 || true
+    adb logcat -b crash -d | tail -60 || true
+    echo "-- app errors:"
+    adb logcat -d '*:E' | grep -iE "tuktukzabola|AndroidRuntime|FATAL" | tail -40 || true
     echo "-- tuktuk log:"
-    adb logcat -d -s TUKTUK:V | tail -60 || true
+    adb logcat -d -s TUKTUK:V | tail -25 || true
   } > "shots/$1.txt" 2>&1
-  grep -E "pid:|mResumedActivity" "shots/$1.txt" || true
+  grep -E "^-- pid:|topResumedActivity|state " "shots/$1.txt" | tail -4 || true
 }
 
-echo "== open with network"
+echo "== open with network (software GL needs ~100s before the page reports ready)"
 adb shell am start -W -n $PKG/.MainActivity || true
-sleep 20
-probe probe-online-20s
-adb exec-out screencap -p > shots/1-online-20s.png
-sleep 70
-probe probe-online-90s
-adb exec-out screencap -p > shots/2-online-90s.png
+sleep 60
+probe probe-online-60s
+adb exec-out screencap -p > shots/1-online-60s.png
+sleep 90
+probe probe-online-150s
+adb exec-out screencap -p > shots/2-online-150s.png
+sleep 60
+probe probe-online-210s
+adb exec-out screencap -p > shots/3-online-210s.png
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb shell cat /sdcard/ui.xml > shots/ui-online.xml 2>/dev/null || true
 
@@ -45,9 +50,9 @@ adb shell svc data disable || true
 adb shell am force-stop $PKG || true
 sleep 3
 adb shell am start -W -n $PKG/.MainActivity || true
-sleep 90
-probe probe-offline
-adb exec-out screencap -p > shots/3-offline.png
+sleep 170
+probe probe-offline-170s
+adb exec-out screencap -p > shots/4-offline-170s.png
 adb shell svc wifi enable || true
 adb shell svc data enable || true
 
