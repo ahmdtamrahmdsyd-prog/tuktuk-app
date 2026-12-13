@@ -1,0 +1,318 @@
+package com.mohmed.tuktukzabola;
+
+import android.app.Activity;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * توك توك زعبوله.
+ *
+ * Engine (2-babylon.js), loaders, the three Draco decoder files and every
+ * model live in assets/www and are served to the WebView from a fake https
+ * origin through shouldInterceptRequest, so the game boots from local storage
+ * with no download at all.
+ *
+ * Only index.html (the game code) is refreshed from the server in the
+ * background on every open, and the copy that was fetched is what the next
+ * open runs. A new page is adopted only when every asset it references is
+ * already bundled, so a server change can never point the app at a file it
+ * does not ship. Offline, the last good copy (or the bundled one) is used.
+ */
+public class MainActivity extends Activity {
+
+    private static final String TAG = "TUKTUK";
+    private static final String HOST = "tuktuk.local";
+    private static final String REMOTE = "https://ahmdtamrahmdsyd-prog.github.io/tuktuk/index.html";
+    private static final String CACHE = "game.html";
+
+    private static final Pattern REFS = Pattern.compile(
+            "[\"']([A-Za-z0-9_.\\-]+\\.(?:glb|gltf|js|wasm|png|jpg|jpeg|webp|json|css|mp3|ogg))[\"']");
+
+    private WebView web;
+
+    @Override
+    protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
+        web = new WebView(this);
+        web.setBackgroundColor(Color.parseColor("#1a1410"));
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setSupportZoom(false);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                return serve(request == null ? null : request.getUrl());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri u = request == null ? null : request.getUrl();
+                return u == null || !HOST.equals(u.getHost());
+            }
+        });
+
+        setContentView(web);
+        immersive();
+
+        final String html = currentHtml();
+        Log.i(TAG, "open with cached page: " + (html.length()) + " chars");
+        web.loadDataWithBaseURL("https://" + HOST + "/", html, "text/html", "utf-8", null);
+
+        Thread t = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                refresh();
+            }
+        }, "page-refresh");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /* ---------- the game page: last fetched copy, else the bundled one ---------- */
+
+    private String currentHtml() {
+        File f = new File(getFilesDir(), CACHE);
+        if (f.exists() && f.length() > 1000) {
+            try {
+                String s = readFile(f);
+                if (s != null && s.length() > 1000) return s;
+            } catch (Throwable ignored) {
+            }
+        }
+        try {
+            return readAsset("www/index.html");
+        } catch (Throwable e) {
+            Log.e(TAG, "bundled page unreadable", e);
+            return "<html><body style=\"background:#1a1410;color:#fff;font-family:sans-serif;padding:24px\">"
+                    + "تعذر تحميل اللعبة.</body></html>";
+        }
+    }
+
+    private void refresh() {
+        try {
+            String remote = fetch(REMOTE + "?t=" + System.currentTimeMillis());
+            if (remote == null || remote.length() < 1000) {
+                Log.i(TAG, "refresh: no page from server (offline?) - keeping current copy");
+                return;
+            }
+            if (remote.indexOf("BABYLON") < 0 && remote.indexOf("babylon") < 0) {
+                Log.w(TAG, "refresh: server page does not look like the game - ignored");
+                return;
+            }
+            if (!assetsCovered(remote)) {
+                Log.w(TAG, "refresh: server page needs files this build does not ship - ignored");
+                return;
+            }
+            String cur = currentHtml();
+            if (remote.equals(cur)) {
+                Log.i(TAG, "refresh: up to date (" + remote.length() + " chars)");
+                return;
+            }
+            writeAtomic(new File(getFilesDir(), CACHE), remote);
+            Log.i(TAG, "refresh: new page stored, " + remote.length() + " chars (shows on next open)");
+        } catch (Throwable t) {
+            Log.i(TAG, "refresh: failed (" + t.getClass().getSimpleName() + ") - keeping current copy");
+        }
+    }
+
+    private boolean assetsCovered(String html) {
+        Set<String> have = new HashSet<String>();
+        try {
+            String[] list = getAssets().list("www");
+            if (list == null) return false;
+            for (String n : list) have.add(n);
+        } catch (IOException e) {
+            return false;
+        }
+        Matcher m = REFS.matcher(html);
+        while (m.find()) {
+            if (!have.contains(m.group(1))) {
+                Log.w(TAG, "page references missing asset: " + m.group(1));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static String fetch(String url) throws IOException {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(6000);
+        c.setReadTimeout(12000);
+        c.setInstanceFollowRedirects(true);
+        c.setRequestProperty("Cache-Control", "no-cache");
+        c.setRequestProperty("Accept", "text/html");
+        try {
+            if (c.getResponseCode() != 200) return null;
+            InputStream in = c.getInputStream();
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+            in.close();
+            return new String(bo.toByteArray(), "UTF-8");
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    private static String readFile(File f) throws IOException {
+        FileInputStream in = new FileInputStream(f);
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+        in.close();
+        return new String(bo.toByteArray(), "UTF-8");
+    }
+
+    private static void writeAtomic(File f, String s) throws IOException {
+        File tmp = new File(f.getParentFile(), f.getName() + ".tmp");
+        FileOutputStream out = new FileOutputStream(tmp);
+        out.write(s.getBytes("UTF-8"));
+        out.getFD().sync();
+        out.close();
+        if (f.exists() && !f.delete()) Log.w(TAG, "could not delete old page");
+        if (!tmp.renameTo(f)) {
+            Log.w(TAG, "rename failed, writing in place");
+            FileOutputStream o2 = new FileOutputStream(f);
+            o2.write(s.getBytes("UTF-8"));
+            o2.close();
+            tmp.delete();
+        }
+    }
+
+    /* ---------- assets ---------- */
+
+    private String readAsset(String path) throws IOException {
+        InputStream in = getAssets().open(path);
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+        in.close();
+        return new String(bo.toByteArray(), "UTF-8");
+    }
+
+    private void immersive() {
+        View d = getWindow().getDecorView();
+        d.setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean has) {
+        super.onWindowFocusChanged(has);
+        if (has) immersive();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web != null && web.canGoBack()) {
+            web.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (web != null) {
+            web.setVisibility(View.GONE);
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
+    }
+
+    private WebResourceResponse serve(Uri u) {
+        if (u == null) return notFound();
+        if (!HOST.equals(u.getHost())) return notFound();
+
+        String path = u.getPath();
+        if (path == null || path.length() == 0 || path.equals("/")) path = "/index.html";
+        if (path.startsWith("/")) path = path.substring(1);
+        if (path.contains("..")) return notFound();
+
+        try {
+            InputStream in = getAssets().open("www/" + path);
+            Map<String, String> h = new HashMap<String, String>();
+            h.put("Access-Control-Allow-Origin", "*");
+            h.put("Cache-Control", "no-store");
+            String mime = mimeOf(path);
+            String charset = (mime.startsWith("text/") || mime.contains("javascript") || mime.contains("json"))
+                    ? "utf-8" : null;
+            return new WebResourceResponse(mime, charset, 200, "OK", h, in);
+        } catch (Exception e) {
+            Log.w(TAG, "missing asset: " + path);
+            return notFound();
+        }
+    }
+
+    private static WebResourceResponse notFound() {
+        Map<String, String> h = new HashMap<String, String>();
+        h.put("Access-Control-Allow-Origin", "*");
+        return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h,
+                new ByteArrayInputStream(new byte[0]));
+    }
+
+    private static String mimeOf(String n) {
+        if (n.endsWith(".html") || n.endsWith(".htm")) return "text/html";
+        if (n.endsWith(".js")) return "application/javascript";
+        if (n.endsWith(".wasm")) return "application/wasm";
+        if (n.endsWith(".glb")) return "model/gltf-binary";
+        if (n.endsWith(".gltf")) return "model/gltf+json";
+        if (n.endsWith(".png")) return "image/png";
+        if (n.endsWith(".jpg") || n.endsWith(".jpeg")) return "image/jpeg";
+        if (n.endsWith(".webp")) return "image/webp";
+        if (n.endsWith(".json")) return "application/json";
+        if (n.endsWith(".css")) return "text/css";
+        if (n.endsWith(".mp3")) return "audio/mpeg";
+        if (n.endsWith(".ogg")) return "audio/ogg";
+        if (n.endsWith(".wav")) return "audio/wav";
+        if (n.endsWith(".ttf")) return "font/ttf";
+        if (n.endsWith(".woff")) return "font/woff";
+        if (n.endsWith(".woff2")) return "font/woff2";
+        return "application/octet-stream";
+    }
+}
