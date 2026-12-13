@@ -1,0 +1,16 @@
+run: 3
+apk bytes: 2981018
+apk sha256: 88196e855f761e6d18036e1a369d8a327f014b95aa0878124c07c8b0041aec34
+bundled assets bytes: 8972187
+--- asset sizes ---
+58876	app/src/main/assets/www/1-draco_wasm_wrapper.js
+6794120	app/src/main/assets/www/2-babylon.js
+285747	app/src/main/assets/www/2-draco_decoder.wasm
+719546	app/src/main/assets/www/3-draco_decoder.js
+121688	app/src/main/assets/www/4-d25-grab-light.glb
+120836	app/src/main/assets/www/5-d26-roadside-gas-station.glb
+288275	app/src/main/assets/www/5-loaders.js
+149936	app/src/main/assets/www/6-d27-domed-stone-mosque.glb
+135296	app/src/main/assets/www/7-d28-low-poly-mosque.glb
+140688	app/src/main/assets/www/8-d29-stone-minaret-tower.glb
+157179	app/src/main/assets/www/index.html

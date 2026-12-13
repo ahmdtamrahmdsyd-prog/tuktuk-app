@@ -1,0 +1,7 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-13 22:36:28.666  2112  2112 I TUKTUK  : open with cached page: 154936 chars
+12-13 22:36:28.989  2112  2259 I TUKTUK  : refresh: up to date (154936 chars)
+12-13 22:36:32.259  2112  2112 I TUKTUK  : open with cached page: 154936 chars
+12-13 22:36:32.379  2112  2404 I TUKTUK  : refresh: up to date (154936 chars)
