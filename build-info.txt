@@ -1,6 +1,6 @@
-run: 3
-apk bytes: 2981018
-apk sha256: 88196e855f761e6d18036e1a369d8a327f014b95aa0878124c07c8b0041aec34
+run: 4
+apk bytes: 2982941
+apk sha256: 1452e7328caba8edef4bf2402f00331d48e9416302638d6f44a79a97ae7ea7e9
 bundled assets bytes: 8972187
 --- asset sizes ---
 58876	app/src/main/assets/www/1-draco_wasm_wrapper.js
