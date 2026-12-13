@@ -22,6 +22,7 @@ jobs:
       - name: Unpack project
         run: |
           for z in *project.zip; do echo "unpacking $z"; unzip -qo "$z" -d .; done
+          git checkout -- app .ci 2>/dev/null || true
           test -f .ci/build.sh
 
       - name: Enable KVM
@@ -40,7 +41,9 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build APK
-        run: bash .ci/build.sh
+        run: |
+          set -o pipefail
+          bash .ci/build.sh 2>&1 | tee /tmp/build.log
 
       - name: Run the app on an emulator and screenshot it
         uses: reactivecircus/android-emulator-runner@v2
