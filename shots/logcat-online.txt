@@ -1,10 +1,11 @@
 --------- beginning of kernel
 --------- beginning of main
 --------- beginning of system
-12-13 22:45:39.662  2154  2154 I TUKTUK  : webview pkg: 83.0.4103.120 sdk=30
-12-13 22:45:39.664  2154  2154 I TUKTUK  : open with cached page: 154936 chars
-12-13 22:45:40.032  2154  2272 I TUKTUK  : refresh: up to date (154936 chars)
-12-13 22:45:41.321  2154  2154 I TUKTUK  : webview pkg: 83.0.4103.120 sdk=30
-12-13 22:45:41.323  2154  2154 I TUKTUK  : open with cached page: 154936 chars
-12-13 22:45:41.524  2154  2414 I TUKTUK  : refresh: up to date (154936 chars)
-12-13 22:45:43.174  2154  2154 I TUKTUK  : console[LOG] BJS - [22:45:43]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
+12-13 22:49:49.747  2168  2168 I TUKTUK  : webview pkg: 83.0.4103.120 sdk=30
+12-13 22:49:49.750  2168  2168 I TUKTUK  : open with cached page: 154936 chars
+12-13 22:49:50.089  2168  2287 I TUKTUK  : refresh: up to date (154936 chars)
+12-13 22:49:51.537  2168  2168 I TUKTUK  : webview pkg: 83.0.4103.120 sdk=30
+12-13 22:49:51.543  2168  2168 I TUKTUK  : open with cached page: 154936 chars
+12-13 22:49:51.685  2168  2422 I TUKTUK  : refresh: up to date (154936 chars)
+12-13 22:49:53.864  2168  2168 I TUKTUK  : console[LOG] BJS - [22:49:53]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
+--------- beginning of crash
