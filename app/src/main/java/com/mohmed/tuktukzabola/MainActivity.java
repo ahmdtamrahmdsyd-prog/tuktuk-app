@@ -2,11 +2,19 @@ package com.mohmed.tuktukzabola;
 
 import android.app.Activity;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Handler;
+import android.os.Looper;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.webkit.ConsoleMessage;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -58,6 +66,10 @@ public class MainActivity extends Activity {
             "[\"']([A-Za-z0-9_.\\-]+\\.(?:glb|gltf|js|wasm|png|jpg|jpeg|webp|json|css|mp3|ogg))[\"']");
 
     private WebView web;
+    private FrameLayout overlay;
+    private TextView overlayStatus;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private int ticks;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -120,8 +132,50 @@ public class MainActivity extends Activity {
             }
         });
 
-        setContentView(web);
+        FrameLayout root = new FrameLayout(this);
+        root.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        // Native "still working" panel. The page's own boot bar cannot move while
+        // the engine code is being parsed (the JS thread is busy), so the app
+        // shows honest, moving progress of its own until the page reports ready.
+        overlay = new FrameLayout(this);
+        overlay.setBackgroundColor(Color.parseColor("#14110e"));
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        TextView title = new TextView(this);
+        title.setText("توك توك زعبوله");
+        title.setTextColor(Color.parseColor("#f0d24a"));
+        title.setTextSize(24);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setGravity(Gravity.CENTER);
+        overlayStatus = new TextView(this);
+        overlayStatus.setText("بنفتح اللعبة…");
+        overlayStatus.setTextColor(Color.parseColor("#c2b394"));
+        overlayStatus.setTextSize(15);
+        overlayStatus.setGravity(Gravity.CENTER);
+        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setIndeterminate(true);
+        int w = (int) (240 * getResources().getDisplayMetrics().density);
+        box.addView(title);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        slp.topMargin = (int) (12 * getResources().getDisplayMetrics().density);
+        box.addView(overlayStatus, slp);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                w, LinearLayout.LayoutParams.WRAP_CONTENT);
+        blp.topMargin = (int) (14 * getResources().getDisplayMetrics().density);
+        box.addView(bar, blp);
+        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+        overlay.addView(box, clp);
+        root.addView(overlay, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        setContentView(root);
         immersive();
+        ui.postDelayed(pollReady, 800);
         Log.i(TAG, "webview pkg: " + (android.os.Build.VERSION.SDK_INT >= 26 && WebView.getCurrentWebViewPackage() != null
                 ? WebView.getCurrentWebViewPackage().versionName : "?")
                 + " sdk=" + android.os.Build.VERSION.SDK_INT);
@@ -151,6 +205,45 @@ public class MainActivity extends Activity {
         }, "page-refresh");
         t.setDaemon(true);
         t.start();
+    }
+
+    private final Runnable pollReady = new Runnable() {
+        @Override
+        public void run() {
+            ticks++;
+            if (overlayStatus != null) {
+                if (ticks == 5) overlayStatus.setText("بنجهّز المحرك…");
+                else if (ticks == 25) overlayStatus.setText("بنبني الشارع…");
+                else if (ticks == 90) overlayStatus.setText("لسه شغال… أول فتحة بتكون أبطأ من كده");
+            }
+            if (web != null) {
+                try {
+                    web.evaluateJavascript("!!(window.READY)", new ValueCallback<String>() {
+                        @Override
+                        public void onReceiveValue(String v) {
+                            if ("true".equals(v)) hideOverlay("page ready after " + ticks + " ticks");
+                        }
+                    });
+                } catch (Throwable ignored) {
+                }
+            }
+            if (ticks < 900) ui.postDelayed(this, 800);
+        }
+    };
+
+    private void hideOverlay(String why) {
+        if (overlay == null || overlay.getVisibility() != View.VISIBLE) return;
+        Log.i(TAG, "hide boot panel: " + why);
+        ui.removeCallbacks(pollReady);
+        overlay.animate().alpha(0f).setDuration(220).withEndAction(new Runnable() {
+            @Override
+            public void run() {
+                if (overlay != null) {
+                    overlay.setVisibility(View.GONE);
+                    overlay = null;
+                }
+            }
+        }).start();
     }
 
     private void dumpState(final String why) {
