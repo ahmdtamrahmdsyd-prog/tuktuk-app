@@ -37,7 +37,7 @@ probe () {
 
 wait_ready () {   # poll for the page to report ready, max 260s
   for i in $(seq 1 52); do
-    if adb logcat -d -s TUKTUK:V | grep -q 'ready":true'; then
+    if adb logcat -d -s TUKTUK:V | grep -qE 'ready.{0,3}:true'; then
       echo "page ready after ~$((i*5))s"
       return 0
     fi
@@ -52,8 +52,11 @@ wait_ready () {   # poll for the page to report ready, max 260s
 }
 
 echo "== open with network"
+T0=$(date +%s)
 adb shell am start -W -n $PKG/.MainActivity || true
 wait_ready || true
+T1=$(date +%s)
+echo "launch to ready: $((T1-T0)) s" | tee shots/timing-online.txt
 sleep 8
 probe probe-online
 adb exec-out screencap -p > shots/1-online.png
@@ -65,8 +68,11 @@ adb shell svc wifi disable || true
 adb shell svc data disable || true
 adb shell am force-stop $PKG || true
 sleep 3
+T0=$(date +%s)
 adb shell am start -W -n $PKG/.MainActivity || true
 wait_ready || true
+T1=$(date +%s)
+echo "launch to ready (offline): $((T1-T0)) s" | tee shots/timing-offline.txt
 sleep 8
 probe probe-offline
 adb exec-out screencap -p > shots/3-offline.png
