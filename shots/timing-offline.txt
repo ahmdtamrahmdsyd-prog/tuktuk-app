@@ -1,1 +1,1 @@
-launch to ready (offline): 1 s
+launch to ready (offline): 7 s
