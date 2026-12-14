@@ -52,12 +52,13 @@ wait_ready () {   # poll for the page to report ready, max 260s
 }
 
 echo "== open with network"
+adb logcat -c || true
 T0=$(date +%s)
 adb shell am start -W -n $PKG/.MainActivity || true
 wait_ready || true
 T1=$(date +%s)
 echo "launch to ready: $((T1-T0)) s" | tee shots/timing-online.txt
-sleep 8
+sleep 12
 probe probe-online
 adb exec-out screencap -p > shots/1-online.png
 sleep 25
@@ -67,13 +68,14 @@ echo "== open with the network off"
 adb shell svc wifi disable || true
 adb shell svc data disable || true
 adb shell am force-stop $PKG || true
+adb logcat -c || true
 sleep 3
 T0=$(date +%s)
 adb shell am start -W -n $PKG/.MainActivity || true
 wait_ready || true
 T1=$(date +%s)
 echo "launch to ready (offline): $((T1-T0)) s" | tee shots/timing-offline.txt
-sleep 8
+sleep 12
 probe probe-offline
 adb exec-out screencap -p > shots/3-offline.png
 adb shell svc wifi enable || true
