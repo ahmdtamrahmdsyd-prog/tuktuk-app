@@ -63,6 +63,10 @@ probe probe-online
 adb exec-out screencap -p > shots/1-online.png
 sleep 25
 adb exec-out screencap -p > shots/2-online-later.png
+# touch the middle of the screen once, in case the scene waits for a first tap
+adb shell input tap 400 240 || true
+sleep 6
+adb exec-out screencap -p > shots/3-driving.png
 
 echo "== open with the network off"
 adb shell svc wifi disable || true
@@ -77,7 +81,7 @@ T1=$(date +%s)
 echo "launch to ready (offline): $((T1-T0)) s" | tee shots/timing-offline.txt
 sleep 12
 probe probe-offline
-adb exec-out screencap -p > shots/3-offline.png
+adb exec-out screencap -p > shots/4-offline.png
 adb shell svc wifi enable || true
 adb shell svc data enable || true
 
