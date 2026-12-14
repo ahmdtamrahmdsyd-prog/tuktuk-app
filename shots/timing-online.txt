@@ -1,1 +1,1 @@
-launch to ready: 18 s
+launch to ready: 19 s
