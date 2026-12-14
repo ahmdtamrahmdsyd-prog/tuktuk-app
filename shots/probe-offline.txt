@@ -1,35 +1,41 @@
 ===== probe-offline
--- date: Sun Dec 13 23:30:09 UTC 2026
--- pid: 6618
+-- date: Mon Dec 14 09:00:03 UTC 2026
+-- pid: 6745
+-- rotation: 
 -- resumed activity:
-    topResumedActivity=ActivityRecord{9d62225 u0 com.mohmed.tuktukzabola/.MainActivity t9}
+    topResumedActivity=ActivityRecord{d9b32b1 u0 com.mohmed.tuktukzabola/.MainActivity t9}
 -- kill events:
-12-13 23:27:27.634   548   990 I am_proc_died: [0,1040,WebViewLoader-x86_64,-700,0]
-12-13 23:27:45.107   548   600 I am_kill : [0,3924,com.android.intentresolver,0,change com.android.intentresolver]
-12-13 23:27:45.542   548   600 I am_kill : [0,3970,com.android.nfc,0,change com.android.nfc]
-12-13 23:27:46.451   548   600 I am_kill : [0,2540,com.google.android.gm,0,change com.google.android.gm]
-12-13 23:27:48.772   548   600 I am_kill : [0,4372,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
-12-13 23:28:05.864   548   600 I am_kill : [0,4454,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
-12-13 23:28:16.356   548  2079 I am_proc_died: [0,1566,com.google.android.gms,0,5]
-12-13 23:28:16.384   548   562 I am_proc_died: [0,1510,com.google.android.gms.persistent,0,5]
-12-13 23:28:16.901   548  2580 I am_proc_died: [0,4644,com.google.android.gms.ui,500,10]
-12-13 23:29:56.774   548  2806 I am_kill : [0,3597,com.mohmed.tuktukzabola,0,stop com.mohmed.tuktukzabola due to from pid 6590]
-12-13 23:29:56.775   548  2806 I am_kill : [0,3707,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
-12-13 23:29:56.952   548  2070 I am_proc_died: [0,3707,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-14 08:49:58.594   541   554 I am_proc_died: [0,1037,WebViewLoader-x86_64,-700,0]
+12-14 08:50:14.374   541   595 I am_kill : [0,4041,com.android.intentresolver,905,change com.android.intentresolver]
+12-14 08:50:14.871   541   595 I am_kill : [0,4105,com.android.nfc,0,change com.android.nfc]
+12-14 08:50:15.944   541   595 I am_kill : [0,2584,com.google.android.gm,0,change com.google.android.gm]
+12-14 08:50:16.188   541   595 I am_kill : [0,3897,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-14 08:50:30.413   541   595 I am_kill : [0,4383,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-14 08:50:38.926   541  2052 I am_proc_died: [0,1578,com.google.android.gms,0,5]
+12-14 08:50:38.947   541  1938 I am_proc_died: [0,1501,com.google.android.gms.persistent,0,5]
+12-14 08:50:39.255   541  1885 I am_proc_died: [0,4655,com.google.android.gms.ui,0,10]
+12-14 08:55:21.936   541  1967 I am_kill : [0,3349,com.mohmed.tuktukzabola,0,stop com.mohmed.tuktukzabola due to from pid 6696]
+12-14 08:55:21.941   541  1967 I am_kill : [0,3531,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-14 08:55:22.056   541  2565 I am_proc_died: [0,3531,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
 -- crash buffer:
 -- tuktuk log:
---------- beginning of main
-12-13 23:27:43.277  3597  3597 I TUKTUK  : webview pkg: 113.0.5672.136 sdk=34
-12-13 23:27:43.279  3597  3597 I TUKTUK  : open with cached page: 154936 chars
-12-13 23:27:43.755  3597  3810 I TUKTUK  : refresh: up to date (154936 chars)
-12-13 23:27:45.521  3597  3597 I TUKTUK  : console[LOG] BJS - [23:27:45]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
-12-13 23:29:12.536  3597  3597 I TUKTUK  : state t+6s: "{\"w\":\"t+6s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"342x538\",\"gl\":true}"
-12-13 23:29:12.559  3597  3597 I TUKTUK  : state t+12s: "{\"w\":\"t+12s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"342x538\",\"gl\":true}"
-12-13 23:29:15.875  3597  3709 W TUKTUK  : missing asset: favicon.ico
-12-13 23:29:15.921  3597  3597 I TUKTUK  : page finished: https://tuktuk.local/ h=754
-12-13 23:29:16.110  3597  3597 W TUKTUK  : http 404 for https://tuktuk.local/favicon.ico
-12-13 23:29:16.294  3597  3597 I TUKTUK  : state onPageFinished: "{\"w\":\"onPageFinished\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"none\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":true,\"canvas\":\"342x538\",\"gl\":true}"
-12-13 23:30:00.354  6618  6618 I TUKTUK  : webview pkg: 113.0.5672.136 sdk=34
-12-13 23:30:00.356  6618  6618 I TUKTUK  : open with cached page: 154936 chars
-12-13 23:30:00.375  6618  6689 I TUKTUK  : refresh: failed (UnknownHostException) - keeping current copy
-12-13 23:30:01.443  6618  6618 I TUKTUK  : console[LOG] BJS - [23:30:01]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
+12-14 08:50:11.849  3349  3708 I TUKTUK  : refresh: up to date (154936 chars)
+12-14 08:50:14.024  3349  3349 I TUKTUK  : console[LOG] BJS - [08:50:14]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
+12-14 08:51:27.098  3349  3349 I TUKTUK  : state t+6s: "{\"w\":\"t+6s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"571x342\",\"gl\":true}"
+12-14 08:51:27.116  3349  3349 I TUKTUK  : state t+12s: "{\"w\":\"t+12s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"571x342\",\"gl\":true}"
+12-14 08:51:28.776  3349  3349 I TUKTUK  : hide boot panel: page ready after 96 ticks
+12-14 08:51:29.876  3349  3522 W TUKTUK  : missing asset: favicon.ico
+12-14 08:51:30.131  3349  3349 I TUKTUK  : page finished: https://tuktuk.local/ h=480
+12-14 08:51:30.132  3349  3349 W TUKTUK  : http 404 for https://tuktuk.local/favicon.ico
+12-14 08:51:32.696  3349  3349 I TUKTUK  : state onPageFinished: "{\"w\":\"onPageFinished\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"none\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":true,\"canvas\":\"571x342\",\"gl\":true}"
+12-14 08:55:25.673  6745  6745 I TUKTUK  : webview pkg: 113.0.5672.136 sdk=34
+12-14 08:55:25.674  6745  6745 I TUKTUK  : open with cached page: 154936 chars
+12-14 08:55:25.695  6745  6818 I TUKTUK  : refresh: failed (UnknownHostException) - keeping current copy
+12-14 08:55:26.737  6745  6745 I TUKTUK  : console[LOG] BJS - [08:55:26]: Babylon.js v7.54.3 - WebGL2 @https://tuktuk.local/2-babylon.js:1
+12-14 08:56:16.097  6745  6745 I TUKTUK  : state t+6s: "{\"w\":\"t+6s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"571x342\",\"gl\":true}"
+12-14 08:56:16.128  6745  6745 I TUKTUK  : state t+12s: "{\"w\":\"t+12s\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"flex\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":false,\"canvas\":\"571x342\",\"gl\":true}"
+12-14 08:56:17.549  6745  6745 I TUKTUK  : hide boot panel: page ready after 64 ticks
+12-14 08:56:18.034  6745  6745 I TUKTUK  : page finished: https://tuktuk.local/ h=480
+12-14 08:56:18.154  6745  6745 I TUKTUK  : state onPageFinished: "{\"w\":\"onPageFinished\",\"url\":\"https://tuktuk.local/\",\"kids\":5,\"boot\":\"none\",\"bootBg\":\"rgb(20, 17, 14)\",\"err\":\"\",\"babylon\":\"object\",\"ready\":true,\"canvas\":\"571x342\",\"gl\":true}"
+12-14 08:56:18.240  6745  6788 W TUKTUK  : missing asset: favicon.ico
+12-14 08:56:18.241  6745  6745 W TUKTUK  : http 404 for https://tuktuk.local/favicon.ico
