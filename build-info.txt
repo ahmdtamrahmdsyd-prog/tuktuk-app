@@ -1,7 +1,7 @@
-run: 10
-apk bytes: 2985190
-apk sha256: f2fce980857595e4a46d0a7669d28c79095ae6968fac9c508748a3df3d80b811
-bundled assets bytes: 8972187
+run: 11
+apk bytes: 2985898
+apk sha256: 18ea56a3451b05ec16e8286e6c6976c26c8e34dbbbb14aa85470c2521c1063a7
+bundled assets bytes: 8971137
 --- asset sizes ---
 58876	app/src/main/assets/www/1-draco_wasm_wrapper.js
 6794120	app/src/main/assets/www/2-babylon.js
@@ -13,4 +13,4 @@ bundled assets bytes: 8972187
 149936	app/src/main/assets/www/6-d27-domed-stone-mosque.glb
 135296	app/src/main/assets/www/7-d28-low-poly-mosque.glb
 140688	app/src/main/assets/www/8-d29-stone-minaret-tower.glb
-157179	app/src/main/assets/www/index.html
+156129	app/src/main/assets/www/index.html
