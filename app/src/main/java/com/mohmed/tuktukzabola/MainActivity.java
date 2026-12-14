@@ -180,9 +180,29 @@ public class MainActivity extends Activity {
                 ? WebView.getCurrentWebViewPackage().versionName : "?")
                 + " sdk=" + android.os.Build.VERSION.SDK_INT);
 
-        final String html = currentHtml();
-        Log.i(TAG, "open with cached page: " + (html.length()) + " chars");
-        web.loadDataWithBaseURL("https://" + HOST + "/", html, "text/html", "utf-8", null);
+        if (overlayStatus != null) overlayStatus.setText("بندوّر على تحديث…");
+        final String cached = currentHtml();
+        Log.i(TAG, "cached page: " + cached.length() + " chars");
+
+        // Ask the server first, but only for about two and a half seconds: a page
+        // that arrives in that window is what this open runs, so a change shipped
+        // to the server shows up on the very next open. Anything slower, or no
+        // network, falls straight through to the cached copy.
+        Thread t = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final String page = resolvePage(cached);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (overlayStatus != null) overlayStatus.setText("بنجهّز المحرك…");
+                        web.loadDataWithBaseURL("https://" + HOST + "/", page, "text/html", "utf-8", null);
+                    }
+                });
+            }
+        }, "page-resolve");
+        t.setDaemon(true);
+        t.start();
 
         web.postDelayed(new Runnable() {
             @Override
@@ -196,15 +216,6 @@ public class MainActivity extends Activity {
                 dumpState("t+12s");
             }
         }, 12000);
-
-        Thread t = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                refresh();
-            }
-        }, "page-refresh");
-        t.setDaemon(true);
-        t.start();
     }
 
     private final Runnable pollReady = new Runnable() {
@@ -293,56 +304,62 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void refresh() {
+    private String resolvePage(String cached) {
+        long started = System.currentTimeMillis();
         try {
             String remote = fetch(REMOTE + "?t=" + System.currentTimeMillis());
+            long took = System.currentTimeMillis() - started;
             if (remote == null || remote.length() < 1000) {
-                Log.i(TAG, "refresh: no page from server (offline?) - keeping current copy");
-                return;
+                Log.i(TAG, "page: server gave nothing in " + took + " ms, using cached (" + cached.length() + " chars)");
+                return cached;
             }
             if (remote.indexOf("BABYLON") < 0 && remote.indexOf("babylon") < 0) {
-                Log.w(TAG, "refresh: server page does not look like the game - ignored");
-                return;
+                Log.w(TAG, "page: REJECTED server page - it does not look like the game");
+                return cached;
             }
-            if (!assetsCovered(remote)) {
-                Log.w(TAG, "refresh: server page needs files this build does not ship - ignored");
-                return;
+            String missing = missingAsset(remote);
+            if (missing != null) {
+                Log.w(TAG, "page: REJECTED server page - it needs " + missing
+                        + ", which this build does not ship. Using cached (" + cached.length() + " chars)");
+                return cached;
             }
-            String cur = currentHtml();
-            if (remote.equals(cur)) {
-                Log.i(TAG, "refresh: up to date (" + remote.length() + " chars)");
-                return;
+            if (remote.equals(cached)) {
+                Log.i(TAG, "page: server page is the one we already have (" + remote.length() + " chars, " + took + " ms)");
+                return cached;
             }
             writeAtomic(new File(getFilesDir(), CACHE), remote);
-            Log.i(TAG, "refresh: new page stored, " + remote.length() + " chars (shows on next open)");
+            Log.i(TAG, "page: using the fresh page from the server for this open ("
+                    + remote.length() + " chars, " + took + " ms)");
+            return remote;
         } catch (Throwable t) {
-            Log.i(TAG, "refresh: failed (" + t.getClass().getSimpleName() + ") - keeping current copy");
+            long took = System.currentTimeMillis() - started;
+            Log.i(TAG, "page: fetch failed after " + took + " ms (" + t.getClass().getSimpleName()
+                    + "), using cached (" + cached.length() + " chars)");
+            return cached;
         }
     }
 
-    private boolean assetsCovered(String html) {
+    /** null when every file the page references is bundled, otherwise the first missing name. */
+    private String missingAsset(String html) {
         Set<String> have = new HashSet<String>();
         try {
             String[] list = getAssets().list("www");
-            if (list == null) return false;
+            if (list == null) return "assets/www (unreadable)";
             for (String n : list) have.add(n);
         } catch (IOException e) {
-            return false;
+            return "assets/www (" + e.getMessage() + ")";
         }
         Matcher m = REFS.matcher(html);
         while (m.find()) {
-            if (!have.contains(m.group(1))) {
-                Log.w(TAG, "page references missing asset: " + m.group(1));
-                return false;
-            }
+            if (!have.contains(m.group(1))) return m.group(1);
         }
-        return true;
+        return null;
     }
 
     private static String fetch(String url) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-        c.setConnectTimeout(6000);
-        c.setReadTimeout(12000);
+        c.setConnectTimeout(1500);
+        c.setReadTimeout(2500);
         c.setInstanceFollowRedirects(true);
         c.setRequestProperty("Cache-Control", "no-cache");
         c.setRequestProperty("Accept", "text/html");
