@@ -22,6 +22,7 @@ probe () {
     echo "===== $1"
     echo "-- date: $(date -u)"
     echo "-- pid: $(adb shell pidof $PKG || echo NONE)"
+    echo "-- rotation: $(adb shell dumpsys input | grep -m1 SurfaceOrientation || true)"
     echo "-- resumed activity:"
     adb shell dumpsys activity activities | grep -iE "topResumedActivity|mResumedActivity" | head -3 || true
     echo "-- kill events:"
@@ -36,7 +37,7 @@ probe () {
 
 wait_ready () {   # poll for the page to report ready, max 260s
   for i in $(seq 1 52); do
-    if adb logcat -d -s TUKTUK:V | grep -q 'ready\\":true'; then
+    if adb logcat -d -s TUKTUK:V | grep -q 'ready":true'; then
       echo "page ready after ~$((i*5))s"
       return 0
     fi
